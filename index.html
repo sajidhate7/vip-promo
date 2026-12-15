@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 বিশেষ অফার | JiliBDT - পুরাতন গ্রাহকদের জন্য রিটার্ন বোনাস</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for crisp Bengali typography & Inter for numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+                        num: ['Inter', '"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050814',
+                            900: '#0A1024',
+                            800: '#111A3A',
+                            700: '#1B2856',
+                        },
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        nagad: '#EC1C24',
+                        bkash: '#E2136E'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050814;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 26, 58, 0.85) 0%, rgba(10, 16, 36, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 204, 21, 0.18);
+        }
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.18);
+        }
+        .emerald-glow {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.22);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(90deg, #FDE047, #F59E0B, #FEF08A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gold-shimmer {
+            background: linear-gradient(90deg, #EAB308 0%, #FACC15 25%, #FEF08A 50%, #FACC15 75%, #EAB308 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: #1B2856;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -7px;
+            background-color: #FACC15;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            border: 3px solid #050814;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-navy-950">
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Top Urgent Countdown Strip -->
+    <div class="relative z-20 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 border-b border-gold-500/30 py-2.5 px-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-center text-xs sm:text-sm">
+            <span class="inline-flex items-center gap-1.5 text-gold-300 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                ⏰ অফারটি শুধুমাত্র নির্ধারিত সময়ের জন্য প্রযোজ্য:
+            </span>
+            <div class="flex items-center gap-1.5 font-num font-bold text-white" id="countdown-container">
+                <span class="bg-navy-950 border border-gold-500/40 px-2 py-0.5 rounded-md text-gold-400" id="cd-hours">05</span>
+                <span class="text-gold-400">:</span>
+                <span class="bg-navy-950 border border-gold-500/40 px-2 py-0.5 rounded-md text-gold-400" id="cd-minutes">42</span>
+                <span class="text-gold-400">:</span>
+                <span class="bg-navy-950 border border-gold-500/40 px-2 py-0.5 rounded-md text-gold-400" id="cd-seconds">19</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-30 bg-navy-950/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-navy-950 font-num font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                    J
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-num font-extrabold text-xl tracking-tight text-white">Jili<span class="text-gold-400">BDT</span></span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/30">VIP</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-none">পুরাতন ও সম্মানিত গ্রাহকদের জন্য বিশেষ অফার</p>
+                </div>
+            </a>
+
+            <!-- Quick Action Button -->
+            <a href="#claim-section" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                বোনাস নিন 🎁
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 pt-6 pb-16 space-y-12 sm:space-y-16">
+
+        <!-- 1. PERSONALIZED VIP HERO SECTION -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 gold-glow relative overflow-hidden">
+            <!-- Decorative corner ribbon -->
+            <div class="absolute top-0 right-0 bg-gradient-to-bl from-gold-400/20 to-transparent w-40 h-40 rounded-bl-full pointer-events-none"></div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+                <!-- Left Copy -->
+                <div class="flex-1 space-y-5 text-center lg:text-left">
+                    <!-- VIP Greeting Pill + Agent Name Customizer -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-navy-950/90 border border-gold-400/30 rounded-2xl px-4 py-2">
+                        <span class="text-emerald-400 text-sm font-semibold">👋 আসসালামু আলাইকুম স্যার!</span>
+                        <span class="text-slate-600 hidden sm:inline">|</span>
+                        <span class="text-xs sm:text-sm text-slate-300">
+                            অ্যাকাউন্ট: <strong id="display-username" class="text-gold-300 font-bold underline decoration-gold-400/50 underline-offset-4">সম্মানিত গ্রাহক</strong>
+                        </span>
+                        <button onclick="toggleNameEditor()" type="button" title="নাম কাস্টমাইজ করুন" class="ml-1 text-[11px] bg-white/10 hover:bg-white/20 text-slate-200 px-2 py-0.5 rounded-lg transition">
+                            ✏️ নাম লিখুন
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Username Input for Agents/Users -->
+                    <div id="name-editor-box" class="hidden max-w-md mx-auto lg:mx-0 bg-navy-950/90 border border-white/15 rounded-2xl p-3 flex items-center gap-2">
+                        <input type="text" id="username-input" placeholder="গ্রাহকের আইডি বা নাম লিখুন..." class="w-full bg-navy-800/80 text-white text-sm rounded-xl px-3 py-2 border border-white/10 focus:outline-none focus:border-gold-400">
+                        <button onclick="applyUsername()" type="button" class="px-4 py-2 rounded-xl bg-gold-400 text-navy-950 font-bold text-sm shrink-0 hover:bg-gold-300 transition">
+                            সেট করুন
+                        </button>
+                    </div>
+
+                    <!-- Personalized Welcome Message matching script -->
+                    <div class="bg-navy-950/60 border-l-4 border-gold-400 rounded-r-2xl p-3.5 text-left text-sm sm:text-base text-slate-200 leading-relaxed">
+                        আমি <strong class="text-gold-400">JiliBDT</strong> থেকে বলছি। আমাদের প্ল্যাটফর্মে <span class="text-gold-300 font-semibold">"<span id="script-username">আপনার</span>"</span> নামে একটি অ্যাকাউন্ট রয়েছে যা বেশ কিছুদিন ধরে ব্যবহার করা হচ্ছে না। তাই কোম্পানির পক্ষ থেকে পুরাতন ও সম্মানিত গ্রাহকদের জন্য এই বিশেষ রিটার্ন অফার চালু করা হয়েছে।
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
+                        আজকের মধ্যে সর্বনিম্ন <span class="gold-gradient-text font-extrabold">১০০ টাকা</span> ডিপোজিট করলেই পাচ্ছেন <span class="text-emerald-400 font-extrabold">১৮৮ টাকা পর্যন্ত বোনাস! 🎁</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        এছাড়াও, কোম্পানির প্রচারমূলক অফারের শর্ত অনুযায়ী থাকছে <strong class="text-gold-300">অতিরিক্ত গিফট ও বিশেষ পুরস্কার</strong> পাওয়ার সুবর্ণ সুযোগ।
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#calculator-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl btn-gold-shimmer text-navy-950 font-extrabold text-base sm:text-lg shadow-xl shadow-gold-500/25 hover:scale-[1.02] active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+                            <span>এখনই অফারটি ক্লেইম করুন</span>
+                            <span>🚀</span>
+                        </a>
+                        <a href="#payment-guide" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all text-center">
+                            ডিপোজিট নিয়মাবলি দেখুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Highlight Card -->
+                <div class="w-full max-w-sm shrink-0">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-navy-800 to-navy-950 border border-gold-400/40 p-6 text-center shadow-2xl animate-float">
+                        <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-3">
+                            🎉 শুধুমাত্র পুরাতন প্লেয়ারদের জন্য
+                        </div>
+                        <div class="text-5xl sm:text-6xl mb-2">🎁</div>
+                        <p class="text-slate-300 text-sm font-medium">তাৎক্ষণিক রিটার্ন বোনাস</p>
+                        <div class="my-2">
+                            <span class="text-4xl sm:text-5xl font-extrabold gold-gradient-text font-num">১৮৮৳</span>
+                            <span class="block text-xs text-gold-300 font-semibold mt-1">পর্যন্ত নিশ্চিত বোনাস সুবিধা</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-navy-900/90 rounded-xl p-2.5 border border-white/5">
+                                <span class="text-slate-400 block">সর্বনিম্ন ডিপোজিট</span>
+                                <strong class="text-white text-sm font-bold">মাত্র ১০০ টাকা</strong>
+                            </div>
+                            <div class="bg-navy-900/90 rounded-xl p-2.5 border border-white/5">
+                                <span class="text-slate-400 block">অফারের মেয়াদ</span>
+                                <strong class="text-red-400 text-sm font-bold">সীমিত সময় ⏰</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. VISUAL OFFER INFOGRAPHIC SECTION (📊 অফার ইনফোগ্রাফিক) -->
+        <section class="space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 text-xs font-bold">
+                    📊 অফার ইনফোগ্রাফিক
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">এক নজরে আপনার বিশেষ অফারসমূহ</h2>
+                <p class="text-slate-400 text-sm">সহজ শর্তে সর্বোচ্চ বোনাস ও পুরস্কার বুঝে নিন</p>
+            </div>
+
+            <!-- 3 Visual Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Pillar 1 -->
+                <div class="glass-card rounded-3xl p-6 border border-emerald-500/30 hover:border-emerald-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        💰
+                    </div>
+                    <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">অ্যাকশন ০১ • ডিপোজিট</div>
+                    <h3 class="text-xl font-bold text-white mb-1">সর্বনিম্ন ডিপোজিট</h3>
+                    <div class="text-3xl font-extrabold text-emerald-400 mb-3">১০০ টাকা</div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-300 text-xs font-semibold">
+                        <span>✓</span> আজকের জন্য প্রযোজ্য
+                    </div>
+                </div>
+
+                <!-- Pillar 2 (Featured) -->
+                <div class="glass-card rounded-3xl p-6 border-2 border-gold-400/60 gold-glow relative hover:-translate-y-1 transition-all group">
+                    <div class="absolute -top-3 right-5 bg-gold-400 text-navy-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full">
+                        সর্বাধিক জনপ্রিয়
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        🎁
+                    </div>
+                    <div class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">অ্যাকশন ০২ • বোনাস</div>
+                    <h3 class="text-xl font-bold text-white mb-1">তাৎক্ষণিক বোনাস</h3>
+                    <div class="text-3xl font-extrabold gold-gradient-text mb-3">১৮৮ টাকা পর্যন্ত</div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gold-400/15 text-gold-300 text-xs font-semibold">
+                        <span>★</span> পুরাতন ও সম্মানিত গ্রাহকদের জন্য
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-card rounded-3xl p-6 border border-purple-500/30 hover:border-purple-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        🌟
+                    </div>
+                    <div class="text-xs font-bold text-purple-300 uppercase tracking-wider mb-1">অ্যাকশন ০৩ • রিওয়ার্ড</div>
+                    <h3 class="text-xl font-bold text-white mb-1">বিশেষ পুরস্কার</h3>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-purple-300 mb-3">অতিরিক্ত গিফট</div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-purple-500/15 text-purple-200 text-xs font-semibold">
+                        <span>❖</span> প্রচারমূলক শর্তাবলী সাপেক্ষে
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured Infographic Summary Table -->
+            <div class="glass-card rounded-3xl overflow-hidden border border-white/10">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-800/90 border-b border-gold-400/20 text-gold-300 text-xs sm:text-sm">
+                                <th class="py-3.5 px-4 sm:px-6 font-bold">অ্যাকশন</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-bold">পরিমাণ / অফার</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-bold">অতিরিক্ত সুবিধা</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-sm sm:text-base">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-4 px-4 sm:px-6 font-semibold text-white">💰 সর্বনিম্ন ডিপোজিট</td>
+                                <td class="py-4 px-4 sm:px-6 font-bold text-emerald-400">১০০ টাকা</td>
+                                <td class="py-4 px-4 sm:px-6 text-slate-300">আজকের জন্য প্রযোজ্য</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition bg-gold-400/[0.03]">
+                                <td class="py-4 px-4 sm:px-6 font-semibold text-white">🎁 তাৎক্ষণিক বোনাস</td>
+                                <td class="py-4 px-4 sm:px-6 font-bold text-gold-400">১৮৮ টাকা পর্যন্ত</td>
+                                <td class="py-4 px-4 sm:px-6 text-slate-300">পুরাতন ও সম্মানিত গ্রাহকদের জন্য</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-4 px-4 sm:px-6 font-semibold text-white">🌟 বিশেষ পুরস্কার</td>
+                                <td class="py-4 px-4 sm:px-6 font-bold text-purple-300">অতিরিক্ত গিফট/পুরস্কার</td>
+                                <td class="py-4 px-4 sm:px-6 text-slate-300">প্রচারমূলক শর্তাবলী সাপেক্ষে</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE DEPOSIT & BONUS CALCULATOR + PAYMENT METHOD GUIDE -->
+        <section id="payment-guide" class="space-y-8">
+            <!-- Official Player Notice Box (Nagad vs bKash) -->
+            <div class="rounded-3xl bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 border border-emerald-400/40 p-6 sm:p-8 emerald-glow">
+                <div class="flex items-start gap-3.5 mb-5">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-2xl shrink-0">
+                        📢
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">প্রিয় প্লেয়ার, ডিপোজিট সংক্রান্ত জরুরি নির্দেশিকা</h2>
+                        <p class="text-slate-300 text-sm mt-0.5">আপনাদের অবগতির জন্য জানানো যাচ্ছে যে, বর্তমানে আমাদের প্ল্যাটফর্মে ডিপোজিটের সর্বনিম্ন পরিমাণ:</p>
+                    </div>
+                </div>
+
+                <!-- Nagad vs bKash Comparison Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <!-- Nagad Card -->
+                    <div class="rounded-2xl bg-emerald-950/50 border-2 border-emerald-400/60 p-5 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-lg text-white">
+                                <span class="text-xl">💚</span> Nagad (নগদ)
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-navy-950 text-xs font-extrabold">
+                                প্রস্তাবিত (১০০৳+)
+                            </span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1">সর্বনিম্ন ১০০ টাকা</div>
+                        <p class="text-xs sm:text-sm text-emerald-100/80">
+                            ১০০ টাকা থেকে শুরু করে যেকোনো অ্যামাউন্ট দ্রুত ডিপোজিটের জন্য সেরা মাধ্যম।
+                        </p>
+                    </div>
+
+                    <!-- bKash Card -->
+                    <div class="rounded-2xl bg-sky-950/40 border border-sky-400/40 p-5 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-lg text-white">
+                                <span class="text-xl">💙</span> bKash (বিকাশ)
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30 text-xs font-bold">
+                                ৫০০৳ বা তার বেশি
+                            </span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">সর্বনিম্ন ৫০০ টাকা</div>
+                        <p class="text-xs sm:text-sm text-sky-100/80">
+                            বিকাশের সর্বনিম্ন ডিপোজিট সীমা পরিবর্তন হলে আপনাদের জানিয়ে দেওয়া হবে।
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Highlighted Tip Callout -->
+                <div class="rounded-2xl bg-gold-400/15 border border-gold-400/40 p-4 flex items-center gap-3 text-sm sm:text-base text-gold-200 font-medium">
+                    <span class="text-xl shrink-0">👉</span>
+                    <p>আপনার ডিপোজিটের পরিমাণ যদি <strong class="text-white underline decoration-emerald-400">১০০–৪৯৯ টাকার মধ্যে</strong> হয়, তাহলে অনুগ্রহ করে <strong class="text-emerald-400 font-bold">💚 Nagad (নগদ)</strong> ব্যবহার করুন।</p>
+                </div>
+            </div>
+
+            <!-- Interactive Deposit & Bonus Calculator -->
+            <div id="calculator-section" class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-400/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-gold-400 uppercase tracking-wider">স্মার্ট হেল্পার</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">🧮 ডিপোজিট ও বোনাস ক্যালকুলেটর</h3>
+                    </div>
+                    <span class="text-xs text-slate-400">পরিমাণ সিলেক্ট করে আপনার বোনাস ও পেমেন্ট মেথড দেখুন</span>
+                </div>
+
+                <!-- Preset Amount Buttons -->
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mb-6">
+                    <button type="button" onclick="setDepositAmount(100)" class="preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-gold-400 text-navy-950 border-gold-400" data-amt="100">
+                        ১০০৳
+                    </button>
+                    <button type="button" onclick="setDepositAmount(200)" class="preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-navy-900 text-white border-white/15 hover:border-gold-400/50" data-amt="200">
+                        ২০০৳
+                    </button>
+                    <button type="button" onclick="setDepositAmount(500)" class="preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-navy-900 text-white border-white/15 hover:border-gold-400/50" data-amt="500">
+                        ৫০০৳
+                    </button>
+                    <button type="button" onclick="setDepositAmount(1000)" class="preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-navy-900 text-white border-white/15 hover:border-gold-400/50" data-amt="1000">
+                        ১০০০৳
+                    </button>
+                </div>
+
+                <!-- Range Slider -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-xs text-slate-400 mb-2 font-num">
+                        <span>সর্বনিম্ন: ১০০৳</span>
+                        <span>৫০০৳ (bKash আনলক)</span>
+                        <span>২০০০৳+</span>
+                    </div>
+                    <input type="range" id="deposit-slider" min="100" max="2000" step="50" value="100" class="w-full" oninput="updateCalculator(this.value)">
+                </div>
+
+                <!-- Dynamic Output Panel -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-navy-950/90 rounded-2xl p-5 border border-white/10">
+                    <!-- Selected Deposit -->
+                    <div class="p-3 rounded-xl bg-navy-900/70 border border-white/5">
+                        <span class="text-xs text-slate-400 block mb-1">আপনার ডিপোজিট পরিমাণ</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white font-num" id="calc-deposit">১০০ টাকা</div>
+                    </div>
+
+                    <!-- Estimated Bonus -->
+                    <div class="p-3 rounded-xl bg-navy-900/70 border border-gold-400/30">
+                        <span class="text-xs text-gold-300 block mb-1">সম্ভাব্য রিটার্ন বোনাস সুবিধা</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-gold-400" id="calc-bonus">১৮৮৳ পর্যন্ত + গিফট</div>
+                        <span class="text-[11px] text-emerald-400 mt-0.5 block" id="calc-tier-note">✓ পুরাতন গ্রাহক বিশেষ অফার সক্রিয়</span>
+                    </div>
+
+                    <!-- Recommended Payment Method -->
+                    <div class="p-3 rounded-xl bg-navy-900/70 border border-emerald-400/30" id="calc-method-box">
+                        <span class="text-xs text-slate-400 block mb-1">প্রস্তাবিত পেমেন্ট মাধ্যম</span>
+                        <div class="text-lg sm:text-xl font-extrabold text-emerald-400 flex items-center gap-1.5" id="calc-method">
+                            💚 শুধুমাত্র Nagad (নগদ)
+                        </div>
+                        <span class="text-[11px] text-slate-300 mt-0.5 block" id="calc-method-note">১০০–৪৯৯৳ ডিপোজিটের জন্য Nagad ব্যবহার করুন</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. QUICK CLAIM / SUPPORT CONTACT SECTION -->
+        <section id="claim-section" class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-gold-400/40 text-center space-y-6 relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-bold">
+                <span>🎉 বিশেষ অফার | JiliBDT</span>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-3">
+                <h2 class="text-2xl sm:text-4xl font-bold text-white">
+                    বিস্তারিত জানতে বা বোনাস ক্লেইম করতে আমাদের সঙ্গে যোগাযোগ করুন
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    নিচের মেসেজটি কপি করে আমাদের অফিসিয়াল সাপোর্ট টিমকে পাঠিয়ে দিন অথবা সরাসরি কাস্টমার সার্ভিসে যুক্ত হোন।
+                </p>
+            </div>
+
+            <!-- One-Click Copy Claim Message Box -->
+            <div class="max-w-xl mx-auto bg-navy-950 border border-white/15 rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-gold-300">📋 ক্লেইম মেসেজ টেমপ্লেট:</span>
+                    <button type="button" onclick="copyClaimMessage()" id="copy-btn" class="px-3 py-1 rounded-lg bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold text-xs transition flex items-center gap-1 active:scale-95">
+                        <span>মেসেজ কপি করুন</span>
+                    </button>
+                </div>
+                <p id="claim-message-text" class="text-xs sm:text-sm text-slate-200 bg-navy-900/90 p-3 rounded-xl border border-white/5 leading-relaxed select-all">
+                    আসসালামু আলাইকুম JiliBDT Team! আমি একজন পুরাতন গ্রাহক। আজকের ১০০ টাকা ডিপোজিটে ১৮৮ টাকা পর্যন্ত বিশেষ রিটার্ন বোনাস অফারটি ক্লেইম করতে চাই।
+                </p>
+                <p id="copy-feedback" class="hidden text-xs text-emerald-400 font-semibold mt-2">
+                    ✓ মেসেজটি সফলভাবে কপি হয়েছে! এখন সাপোর্টে পেস্ট করে পাঠিয়ে দিন।
+                </p>
+            </div>
+
+            <!-- Contact Channel Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto pt-2">
+                <button type="button" onclick="openSupportModal('লাইভ চ্যাট (২৪/৭ সাপোর্ট)')" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-extrabold text-base shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <span>💬</span>
+                    <span>লাইভ চ্যাট</span>
+                </button>
+
+                <button type="button" onclick="openSupportModal('Telegram অফিসিয়াল সাপোর্ট')" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-base shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <span>✈️</span>
+                    <span>Telegram</span>
+                </button>
+
+                <button type="button" onclick="openSupportModal('WhatsApp VIP ডেস্ক')" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-teal-500 text-white font-extrabold text-base shadow-lg shadow-green-500/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <span>📱</span>
+                    <span>WhatsApp</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-navy-950/90 py-8 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="font-num font-extrabold text-xl text-white">Jili<span class="text-gold-400">BDT</span></div>
+            <p class="text-slate-200 font-semibold text-base">
+                ধন্যবাদ — JiliBDT-এর সঙ্গে থাকার জন্য। <span class="text-gold-400">JiliBDT Team.</span>
+            </p>
+            <p class="text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">
+                * প্রচারমূলক শর্তাবলী প্রযোজ্য। অফারটি শুধুমাত্র নির্ধারিত সময়ের জন্য এবং নির্বাচিত পুরাতন ও সম্মানিত গ্রাহকদের অ্যাকাউন্টের জন্য প্রযোজ্য। ডিপোজিটের পূর্বে পেমেন্ট মাধ্যমের সর্বনিম্ন সীমা (Nagad ১০০৳ / bKash ৫০০৳) যাচাই করে নিন।
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Interactive Modal (Replaces alert) -->
+    <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-gold-400/50 shadow-2xl space-y-4 text-center animate-fade-in">
+            <div class="w-14 h-14 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-3xl mx-auto">
+                🎧
+            </div>
+            <h3 class="text-xl font-bold text-white" id="modal-channel-title">কাস্টমার সাপোর্ট</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                আপনার ক্লেইম মেসেজটি কপি করা হয়েছে! আমাদের <strong class="text-gold-300" id="modal-channel-name">সাপোর্ট টিমকে</strong> মেসেজটি পাঠিয়ে দিন এবং সর্বনিম্ন <strong class="text-emerald-400">১০০ টাকা (Nagad)</strong> ডিপোজিট সম্পন্ন করে আপনার <strong class="text-gold-400">১৮৮ টাকা পর্যন্ত বোনাস</strong> বুঝে নিন।
+            </p>
+            <div class="bg-navy-950 rounded-xl p-3 text-xs text-slate-300 border border-white/10">
+                💡 টিপস: ১০০–৪৯৯৳ ডিপোজিটের ক্ষেত্রে <strong>💚 Nagad</strong> এবং ৫০০৳+ এর ক্ষেত্রে <strong>💙 bKash</strong> বা <strong>💚 Nagad</strong> ব্যবহার করুন।
+            </div>
+            <div class="pt-2 flex gap-3">
+                <button type="button" onclick="closeSupportModal()" class="w-full py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold text-sm transition">
+                    ঠিক আছে, বুঝেছি
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Live Countdown Timer (Defaults to ~5h 42m remaining today)
+        let totalSeconds = (5 * 3600) + (42 * 60) + 19;
+
+        function updateCountdown() {
+            if (totalSeconds <= 0) {
+                totalSeconds = 6 * 3600; // Reset loop for continuous promo urgency
+            }
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+
+            document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(secs).padStart(2, '0');
+
+            totalSeconds--;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Customer Name Personalization (Supports URL parameter ?user=Name as well)
+        function toggleNameEditor() {
+            const box = document.getElementById('name-editor-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('username-input').focus();
+            }
+        }
+
+        function setCustomerName(name) {
+            const cleanName = name.trim();
+            const displayEl = document.getElementById('display-username');
+            const scriptEl = document.getElementById('script-username');
+            const claimTextEl = document.getElementById('claim-message-text');
+
+            if (cleanName) {
+                displayEl.textContent = cleanName;
+                scriptEl.textContent = cleanName;
+                claimTextEl.textContent = `আসসালামু আলাইকুম JiliBDT Team! আমি একজন পুরাতন গ্রাহক (অ্যাকাউন্ট: ${cleanName})। আজকের ১০০ টাকা ডিপোজিটে ১৮৮ টাকা পর্যন্ত বিশেষ রিটার্ন বোনাস অফারটি ক্লেইম করতে চাই।`;
+            } else {
+                displayEl.textContent = 'সম্মানিত গ্রাহক';
+                scriptEl.textContent = 'আপনার';
+                claimTextEl.textContent = `আসসালামু আলাইকুম JiliBDT Team! আমি একজন পুরাতন গ্রাহক। আজকের ১০০ টাকা ডিপোজিটে ১৮৮ টাকা পর্যন্ত বিশেষ রিটার্ন বোনাস অফারটি ক্লেইম করতে চাই।`;
+            }
+        }
+
+        function applyUsername() {
+            const inputVal = document.getElementById('username-input').value;
+            setCustomerName(inputVal);
+            document.getElementById('name-editor-box').classList.add('hidden');
+        }
+
+        // Check URL query ?user=username on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const userParam = params.get('user');
+            if (userParam) {
+                setCustomerName(userParam);
+            }
+        });
+
+        // 3. Interactive Deposit & Payment Method Calculator
+        function toBengaliNumber(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        function setDepositAmount(amount) {
+            const slider = document.getElementById('deposit-slider');
+            slider.value = amount;
+            updateCalculator(amount);
+        }
+
+        function updateCalculator(val) {
+            const amount = parseInt(val, 10);
+
+            // Highlight active preset button
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                const btnAmt = parseInt(btn.getAttribute('data-amt'), 10);
+                if (btnAmt === amount) {
+                    btn.className = 'preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-gold-400 text-navy-950 border-gold-400 shadow-lg shadow-gold-400/20';
+                } else {
+                    btn.className = 'preset-btn py-3 rounded-xl font-bold text-sm sm:text-base border transition-all bg-navy-900 text-white border-white/15 hover:border-gold-400/50';
+                }
+            });
+
+            // Update Deposit Text
+            document.getElementById('calc-deposit').textContent = `${toBengaliNumber(amount)} টাকা`;
+
+            // Update Bonus Text
+            const bonusEl = document.getElementById('calc-bonus');
+            const tierNoteEl = document.getElementById('calc-tier-note');
+            if (amount >= 500) {
+                bonusEl.textContent = '১৮৮৳ সর্বোচ্চ বোনাস + VIP গিফট';
+                tierNoteEl.textContent = '★ সর্বোচ্চ বোনাস ও অতিরিক্ত পুরস্কারের যোগ্য';
+            } else {
+                bonusEl.textContent = '১৮৮৳ পর্যন্ত বোনাস + গিফট';
+                tierNoteEl.textContent = '✓ পুরাতন গ্রাহক বিশেষ রিটার্ন অফার সক্রিয়';
+            }
+
+            // Update Payment Method Guidance (Nagad vs bKash rule)
+            const methodEl = document.getElementById('calc-method');
+            const methodNoteEl = document.getElementById('calc-method-note');
+            const methodBoxEl = document.getElementById('calc-method-box');
+
+            if (amount < 500) {
+                methodEl.innerHTML = '💚 শুধুমাত্র Nagad (নগদ)';
+                methodEl.className = 'text-lg sm:text-xl font-extrabold text-emerald-400 flex items-center gap-1.5';
+                methodNoteEl.textContent = '১০০–৪৯৯৳ ডিপোজিটের জন্য অনুগ্রহ করে Nagad ব্যবহার করুন';
+                methodBoxEl.className = 'p-3 rounded-xl bg-navy-900/70 border border-emerald-400/50';
+            } else {
+                methodEl.innerHTML = '💚 Nagad অথবা 💙 bKash';
+                methodEl.className = 'text-lg sm:text-xl font-extrabold text-sky-400 flex items-center gap-1.5';
+                methodNoteEl.textContent = '৫০০৳ বা তার বেশি ডিপোজিটে Nagad ও bKash উভয়ই সচল';
+                methodBoxEl.className = 'p-3 rounded-xl bg-navy-900/70 border border-sky-400/50';
+            }
+        }
+
+        // 4. Copy Claim Message using execCommand fallback for iframe compatibility
+        function copyClaimMessage(silent = false) {
+            const textToCopy = document.getElementById('claim-message-text').innerText.trim();
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                if (!silent) {
+                    const feedback = document.getElementById('copy-feedback');
+                    const copyBtn = document.getElementById('copy-btn');
+                    feedback.classList.remove('hidden');
+                    copyBtn.innerHTML = '<span>✓ কপি হয়েছে</span>';
+                    setTimeout(() => {
+                        feedback.classList.add('hidden');
+                        copyBtn.innerHTML = '<span>মেসেজ কপি করুন</span>';
+                    }, 3500);
+                }
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // 5. Support Modal Handlers
+        function openSupportModal(channelName) {
+            copyClaimMessage(true);
+            document.getElementById('modal-channel-title').textContent = channelName;
+            document.getElementById('modal-channel-name').textContent = channelName;
+            const modal = document.getElementById('support-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('support-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
